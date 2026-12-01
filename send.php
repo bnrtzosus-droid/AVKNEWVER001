@@ -88,4 +88,32 @@ if (is_string($debug) && $debug !== '') {
 if (!$sent) {
     out(500, ['ok' => false, 'error' => 'send']);
 }
+
+// automatic acknowledgement to the visitor, in the language of the page (a failure here never fails the request)
+require __DIR__ . '/mail-reply.php';
+try {
+    $r = build_reply($lang, $form, $prenom, $nom, $sujet, $date, $heure, $message);
+    $boundary = 'fa_' . bin2hex(random_bytes(12));
+    $replyBody = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($r['text']))
+        . "--$boundary\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($r['html']))
+        . "--$boundary--";
+    $replySubject = '=?UTF-8?B?' . base64_encode($r['subject']) . '?=';
+    $replyHeaders = [
+        'From' => '=?UTF-8?B?' . base64_encode('Furlan & Associés') . '?= <' . FROM . '>',
+        'Reply-To' => TO,
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'multipart/alternative; boundary="' . $boundary . '"',
+        'Auto-Submitted' => 'auto-replied',
+        'X-Auto-Response-Suppress' => 'All',
+    ];
+    if (is_string($debug) && $debug !== '') {
+        file_put_contents($debug, "AUTOREPLY To: " . $email . "\nSubject: " . $r['subject'] . "\nLang: " . $lang . "\n\n" . $r['text'] . "\n\n[HTML]\n" . $r['html'] . "\n---\n", FILE_APPEND);
+    } else {
+        @mail($email, $replySubject, $replyBody, $replyHeaders);
+    }
+} catch (Throwable $e) {
+    // the message to the firm has already been sent
+}
 out(200, ['ok' => true]);

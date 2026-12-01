@@ -44,6 +44,32 @@ const post = (fields, headers) => fetch(BASE + '/send.php', { method: 'POST', he
     ok(g.status === 405, 'GET refused');
     forget();
 
+
+    console.log('\n1b. Automatic reply to the visitor (6 languages)');
+    const EXPECT = {
+      fr: [/Subject: Furlan & Associés – Nous avons bien reçu votre demande de rendez-vous/, /Bonjour Marie Rossi,/, /15 décembre 2026 à 10:00/],
+      en: [/Subject: Furlan & Associés – We have received your appointment request/, /Dear Marie Rossi,/, /15 December 2026 at 10:00/],
+      de: [/Subject: Furlan & Associés – Wir haben Ihre Terminanfrage erhalten/, /Guten Tag Marie Rossi,/, /15\. Dezember 2026 um 10:00 Uhr/],
+      fi: [/Subject: Furlan & Associés – Olemme vastaanottaneet aikapyyntösi/, /Hyvä Marie Rossi,/, /15\. joulukuuta 2026 klo 10:00/],
+      sv: [/Subject: Furlan & Associés – Vi har tagit emot din tidsbokning/, /Hej Marie Rossi,/, /15 december 2026 kl\. 10:00/],
+      it: [/Subject: Furlan & Associés – Abbiamo ricevuto la Sua richiesta di appuntamento/, /Gentile Marie Rossi,/, /15 dicembre 2026 alle 10:00/],
+    };
+    for (const l of ['fr', 'en', 'de', 'fi', 'sv', 'it']) {
+      forget();
+      await post({ prenom: 'Marie', nom: 'Rossi', email: 'marie@example.com', message: 'Test <b>gras</b>', form: 'rdv', date: '2026-12-15', heure: '10:00', lang: l, page: '/' });
+      const mm = mail();
+      const reply = mm.slice(mm.indexOf('AUTOREPLY'));
+      ok(/AUTOREPLY To: marie@example\.com/.test(reply) && EXPECT[l].every((re) => re.test(reply)), l + ': reply to the visitor in the right language, with the requested day and time');
+      ok(/&lt;b&gt;gras&lt;\/b&gt;/.test(reply) && !/<b>gras/.test(reply.slice(reply.indexOf('[HTML]'))), l + ': what the visitor typed is escaped in the HTML version');
+    }
+    forget();
+    await post({ prenom: 'Marie', nom: 'Rossi', email: 'marie@example.com', message: 'Hallo', form: 'question', sujet: 'Erbrecht', lang: 'de', page: '/de/cabinet' });
+    ok(/Subject: Furlan & Associés – Wir haben Ihre Nachricht erhalten/.test(mail()) && /Betreff: Erbrecht/.test(mail()) && !/Termin: /.test(mail().slice(mail().indexOf('AUTOREPLY'), mail().indexOf('[HTML]'))), 'question form: no appointment line, subject recalled');
+    forget();
+    await post({ prenom: 'Marie', nom: 'Rossi', email: 'marie@example.com', message: 'x', form: 'question', lang: 'xx', page: '/' });
+    ok(/Bonjour Marie Rossi,/.test(mail()), 'unknown language falls back to French');
+    forget();
+
     console.log('\n2. In the browser (rendez-vous, Italian)');
     const c = await browser.newContext({ viewport: { width: 1100, height: 900 }, locale: 'it-IT' });
     const p = await c.newPage();
