@@ -2,7 +2,6 @@
    Needs PHP (php -S). The message is written to a file instead of being e-mailed (FA_MAIL_FILE test hook in send.php). */
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
-const crypto = require('crypto');
 const os = require('os');
 const path = require('path');
 const fs = require('fs');
@@ -11,8 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PORT = 8310;
 const BASE = 'http://127.0.0.1:' + PORT;
 const MAILFILE = path.join(os.tmpdir(), 'fa_test_mail.txt');
-const RL = path.join(os.tmpdir(), 'fa_rl_' + crypto.createHash('md5').update('127.0.0.1').digest('hex'));
-const forget = () => { for (const f of [RL, MAILFILE]) { try { fs.unlinkSync(f); } catch (e) {} } };
+const forget = () => { for (const f of [MAILFILE]) { try { fs.unlinkSync(f); } catch (e) {} } };
 
 let passed = 0, failed = 0;
 function ok(c, n, x) { if (c) { passed++; console.log('  ok   ' + n); } else { failed++; console.log('  FAIL ' + n + (x ? '  -> ' + x : '')); } }
@@ -49,10 +47,6 @@ const post = (fields, headers) => fetch(BASE + '/send.php', { method: 'POST', he
     ok(!/\nBcc:/.test(mail()), 'header injection neutralised');
     const g = await fetch(BASE + '/send.php');
     ok(g.status === 405, 'GET refused');
-    forget();
-    let last;
-    for (let i = 0; i < 6; i++) last = await post(good);
-    ok(last.status === 429, 'rate limit: the 6th message within an hour is refused');
     forget();
 
     console.log('\n2. In the browser (rendez-vous, Italian)');

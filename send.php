@@ -6,7 +6,6 @@ declare(strict_types=1);
 
 const TO   = 'contact@furlan-associes.com';
 const FROM = 'contact@furlan-associes.com';   // must be a mailbox of the domain, or the host may refuse the message
-const MAX_PER_HOUR = 5;                        // per visitor (IP address)
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -59,20 +58,6 @@ $hasSlot = ($date !== '' && $heure !== '');
 if ($prenom === '' || $nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || ($message === '' && !$hasSlot)) {
     out(422, ['ok' => false, 'error' => 'invalid']);
 }
-
-// simple rate limit per IP address
-$ip   = (string)($_SERVER['REMOTE_ADDR'] ?? '0');
-$file = sys_get_temp_dir() . '/fa_rl_' . md5($ip);
-$now  = time();
-$hits = [];
-if (is_file($file)) {
-    $hits = array_values(array_filter(array_map('intval', explode(',', (string)@file_get_contents($file))), fn ($t) => $t > $now - 3600));
-}
-if (count($hits) >= MAX_PER_HOUR) {
-    out(429, ['ok' => false, 'error' => 'rate']);
-}
-$hits[] = $now;
-@file_put_contents($file, implode(',', $hits), LOCK_EX);
 
 $title = $form === 'rdv' ? 'Demande de rendez-vous' : 'Question';
 $lines = [
