@@ -60,11 +60,14 @@ const post = (fields, headers) => fetch(BASE + '/send.php', { method: 'POST', he
       const mm = mail();
       const reply = mm.slice(mm.indexOf('AUTOREPLY'));
       ok(/AUTOREPLY To: marie@example\.com/.test(reply) && EXPECT[l].every((re) => re.test(reply)), l + ': reply to the visitor in the right language, with the requested day and time');
-      ok(/&lt;b&gt;gras&lt;\/b&gt;/.test(reply) && !/<b>gras/.test(reply.slice(reply.indexOf('[HTML]'))), l + ': what the visitor typed is escaped in the HTML version');
+      ok(!/Test <b>gras/.test(reply) && !/(Summary|Récapitulatif|Zusammenfassung|Yhteenveto|Sammanfattning|Riepilogo)/i.test(reply), l + ': no recap of the visitor message in the reply');
     }
     forget();
     await post({ prenom: 'Marie', nom: 'Rossi', email: 'marie@example.com', message: 'Hallo', form: 'question', sujet: 'Erbrecht', lang: 'de', page: '/de/cabinet' });
-    ok(/Subject: Furlan & Associés – Wir haben Ihre Nachricht erhalten/.test(mail()) && /Betreff: Erbrecht/.test(mail()) && !/Termin: /.test(mail().slice(mail().indexOf('AUTOREPLY'), mail().indexOf('[HTML]'))), 'question form: no appointment line, subject recalled');
+    ok(/Subject: Furlan & Associés – Wir haben Ihre Nachricht erhalten/.test(mail()) && !/Gewünschter Termin/.test(mail().slice(mail().indexOf('AUTOREPLY'), mail().indexOf('[HTML]'))), 'question form: no appointment line');
+    forget();
+    await post({ prenom: 'Marie<b>x</b>', nom: 'Rossi', email: 'marie@example.com', message: 'x', form: 'question', lang: 'en', page: '/' });
+    ok(/&lt;b&gt;x&lt;\/b&gt;/.test(mail()) && !/Marie<b>x<\/b> Rossi,\s*<\/p>/.test(mail().slice(mail().indexOf('[HTML]'))), 'a name typed with HTML is escaped in the HTML version');
     forget();
     await post({ prenom: 'Marie', nom: 'Rossi', email: 'marie@example.com', message: 'x', form: 'question', lang: 'xx', page: '/' });
     ok(/Bonjour Marie Rossi,/.test(mail()), 'unknown language falls back to French');

@@ -104,6 +104,6 @@ séparé par langue.
 * `send.php` reçoit les formulaires (rendez-vous, question) et envoie le message à `contact@furlan-associes.com`
   (réponse « Répondre » = le visiteur). Prérequis : PHP + boîte `contact@furlan-associes.com` chez l'hébergeur.
 * `mail-reply.php` : accusé de réception automatique envoyé au visiteur, dans sa langue (fr, en, de, fi, sv, it), en
-  texte + HTML, avec le récapitulatif de sa demande (et le créneau demandé pour un rendez-vous).
+  texte + HTML, (pour un rendez-vous, le créneau demandé est rappelé comme simple demande).
   Les textes de l'e-mail sont dans ce fichier (un bloc par langue).
 * Test : `node tests/forms.test.js` (PHP requis ; l'e-mail est écrit dans un fichier au lieu d'être envoyé).

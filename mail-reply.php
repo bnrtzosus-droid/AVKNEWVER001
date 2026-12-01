@@ -20,8 +20,6 @@ function reply_texts(): array
             'intro_r' => 'Nous vous remercions de votre demande de rendez-vous, bien reçue par le cabinet Furlan & Associés.',
             'slot' => 'Créneau souhaité : %s à %s. Il s’agit d’une demande : notre équipe vous confirmera le rendez-vous par e-mail ou par téléphone.',
             'next' => 'Un membre de notre équipe étudiera votre demande et vous répondra dans les meilleurs délais.',
-            'recap' => 'Récapitulatif de votre demande',
-            'l_subject' => 'Sujet', 'l_slot' => 'Créneau souhaité', 'l_message' => 'Votre message',
             'at' => 'à',
             'reply' => 'Vous pouvez répondre directement à cet e-mail pour compléter votre demande.',
             'conf' => 'Les informations que vous nous communiquez sont traitées de manière confidentielle et ne sont utilisées que pour répondre à votre demande.',
@@ -39,8 +37,6 @@ function reply_texts(): array
             'intro_r' => 'Thank you for your appointment request, which has been received by the law firm Furlan & Associés.',
             'slot' => 'Requested time: %s at %s. This is a request only: our team will confirm the appointment to you by email or by phone.',
             'next' => 'A member of our team will review your request and reply to you as soon as possible.',
-            'recap' => 'Summary of your request',
-            'l_subject' => 'Subject', 'l_slot' => 'Requested time', 'l_message' => 'Your message',
             'at' => 'at',
             'reply' => 'You can reply directly to this email to add to your request.',
             'conf' => 'The information you send us is treated confidentially and is used only to answer your request.',
@@ -58,8 +54,6 @@ function reply_texts(): array
             'intro_r' => 'vielen Dank für Ihre Terminanfrage, die bei der Kanzlei Furlan & Associés eingegangen ist.',
             'slot' => 'Gewünschter Termin: %s um %s Uhr. Dies ist eine Anfrage: Unser Team bestätigt Ihnen den Termin per E-Mail oder telefonisch.',
             'next' => 'Ein Mitglied unseres Teams prüft Ihr Anliegen und antwortet Ihnen schnellstmöglich.',
-            'recap' => 'Zusammenfassung Ihrer Anfrage',
-            'l_subject' => 'Betreff', 'l_slot' => 'Gewünschter Termin', 'l_message' => 'Ihre Nachricht',
             'at' => 'um',
             'reply' => 'Sie können direkt auf diese E-Mail antworten, um Ihre Anfrage zu ergänzen.',
             'conf' => 'Die Angaben, die Sie uns mitteilen, werden vertraulich behandelt und nur zur Beantwortung Ihrer Anfrage verwendet.',
@@ -77,8 +71,6 @@ function reply_texts(): array
             'intro_r' => 'kiitos aikapyynnöstäsi. Pyyntö on vastaanotettu asianajotoimisto Furlan & Associésissa.',
             'slot' => 'Toivottu aika: %s klo %s. Kyseessä on pyyntö: tiimimme vahvistaa ajan sinulle sähköpostitse tai puhelimitse.',
             'next' => 'Tiimimme jäsen perehtyy pyyntöösi ja vastaa sinulle mahdollisimman pian.',
-            'recap' => 'Yhteenveto pyynnöstäsi',
-            'l_subject' => 'Aihe', 'l_slot' => 'Toivottu aika', 'l_message' => 'Viestisi',
             'at' => 'klo',
             'reply' => 'Voit vastata suoraan tähän sähköpostiin täydentääksesi pyyntöäsi.',
             'conf' => 'Meille antamasi tiedot käsitellään luottamuksellisesti, ja niitä käytetään vain pyyntösi hoitamiseen.',
@@ -96,8 +88,6 @@ function reply_texts(): array
             'intro_r' => 'tack för din tidsbokning, som har tagits emot av advokatbyrån Furlan & Associés.',
             'slot' => 'Önskad tid: %s kl. %s. Detta är en förfrågan: vårt team bekräftar tiden för dig via e-post eller telefon.',
             'next' => 'En medlem i vårt team går igenom din förfrågan och svarar dig så snart som möjligt.',
-            'recap' => 'Sammanfattning av din förfrågan',
-            'l_subject' => 'Ämne', 'l_slot' => 'Önskad tid', 'l_message' => 'Ditt meddelande',
             'at' => 'kl.',
             'reply' => 'Du kan svara direkt på detta e-postmeddelande för att komplettera din förfrågan.',
             'conf' => 'De uppgifter du lämnar till oss behandlas konfidentiellt och används endast för att besvara din förfrågan.',
@@ -115,8 +105,6 @@ function reply_texts(): array
             'intro_r' => 'La ringraziamo per la Sua richiesta di appuntamento, ricevuta dallo studio legale Furlan & Associés.',
             'slot' => 'Orario richiesto: %s alle %s. Si tratta di una richiesta: il nostro team Le confermerà l’appuntamento via e-mail o telefono.',
             'next' => 'Un membro del nostro team esaminerà la Sua richiesta e Le risponderà il prima possibile.',
-            'recap' => 'Riepilogo della Sua richiesta',
-            'l_subject' => 'Oggetto', 'l_slot' => 'Orario richiesto', 'l_message' => 'Il Suo messaggio',
             'at' => 'alle',
             'reply' => 'Può rispondere direttamente a questa e-mail per integrare la Sua richiesta.',
             'conf' => 'Le informazioni che ci comunica sono trattate in modo riservato e utilizzate solo per rispondere alla Sua richiesta.',
@@ -135,13 +123,12 @@ function reply_h(string $s): string
 }
 
 /** @return array{subject:string,text:string,html:string} */
-function build_reply(string $lang, string $form, string $prenom, string $nom, string $sujet, string $date, string $heure, string $message): array
+function build_reply(string $lang, string $form, string $prenom, string $nom, string $date, string $heure): array
 {
     $all = reply_texts();
     $t = $all[$lang] ?? $all['fr'];
     $lang = isset($all[$lang]) ? $lang : 'fr';
     $name = trim($prenom . ' ' . $nom);
-    $c = $lang === 'fr' ? ' : ' : ': ';   // French typography puts a space before the colon
 
     $slot = '';
     $when = '';
@@ -166,10 +153,6 @@ function build_reply(string $lang, string $form, string $prenom, string $nom, st
     $text[] = '';
     $text[] = $t['next'];
     $text[] = '';
-    $text[] = '— ' . $t['recap'] . ' —';
-    if ($sujet !== '') { $text[] = $t['l_subject'] . $c . $sujet; }
-    if ($slot !== '') { $text[] = $t['l_slot'] . $c . $slot; }
-    if ($message !== '') { $text[] = $t['l_message'] . trim($c) . "\n" . $message; }
     $text[] = '';
     $text[] = $t['reply'];
     $text[] = $t['conf'];
@@ -182,14 +165,6 @@ function build_reply(string $lang, string $form, string $prenom, string $nom, st
     $text[] = $t['auto'];
 
     // ---- HTML
-    $rows = '';
-    $row = function (string $label, string $value): string {
-        return '<tr><td style="padding:6px 14px 6px 0;color:#8a8a8a;font-size:13px;vertical-align:top;white-space:nowrap">' . reply_h($label) . '</td>'
-            . '<td style="padding:6px 0;color:#333;font-size:14px;line-height:1.6">' . $value . '</td></tr>';
-    };
-    if ($sujet !== '') { $rows .= $row($t['l_subject'], reply_h($sujet)); }
-    if ($slot !== '') { $rows .= $row($t['l_slot'], '<strong>' . reply_h($slot) . '</strong>'); }
-    if ($message !== '') { $rows .= $row($t['l_message'], nl2br(reply_h($message), false)); }
     $slotNote = $slot !== ''
         ? '<p style="margin:0 0 16px;padding:12px 16px;background:#eef6f8;border-left:3px solid #428c9e;border-radius:4px;color:#2f6c7b;font-size:14px;line-height:1.6">' . reply_h(sprintf($t['slot'], $when, $heure)) . '</p>'
         : '';
@@ -206,8 +181,6 @@ function build_reply(string $lang, string $form, string $prenom, string $nom, st
         . '<p style="margin:0 0 16px">' . reply_h($intro) . '</p>'
         . $slotNote
         . '<p style="margin:0 0 22px">' . reply_h($t['next']) . '</p>'
-        . ($rows !== '' ? '<p style="margin:0 0 8px;color:#428c9e;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">' . reply_h($t['recap']) . '</p>'
-            . '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 22px;border-top:1px solid #e3edf0;border-bottom:1px solid #e3edf0">' . $rows . '</table>' : '')
         . '<p style="margin:0 0 10px;font-size:14px">' . reply_h($t['reply']) . '</p>'
         . '<p style="margin:0 0 24px;font-size:13px;color:#8a8a8a">' . reply_h($t['conf']) . '</p>'
         . '<p style="margin:0 0 2px">' . reply_h($t['bye']) . '</p>'

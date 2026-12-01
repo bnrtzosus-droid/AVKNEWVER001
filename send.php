@@ -92,7 +92,7 @@ if (!$sent) {
 // automatic acknowledgement to the visitor, in the language of the page (a failure here never fails the request)
 require __DIR__ . '/mail-reply.php';
 try {
-    $r = build_reply($lang, $form, $prenom, $nom, $sujet, $date, $heure, $message);
+    $r = build_reply($lang, $form, $prenom, $nom, $date, $heure);
     $boundary = 'fa_' . bin2hex(random_bytes(12));
     $replyBody = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
         . chunk_split(base64_encode($r['text']))
