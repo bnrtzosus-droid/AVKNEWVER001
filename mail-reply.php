@@ -7,8 +7,6 @@ const SITE_URL = 'https://furlan-associes.com';
 const FIRM = 'Furlan & Associés';
 const ADDRESS_1 = 'Piazza Castello, 21';
 const ADDRESS_2 = '20121 Milano (MI) Italia';
-const PHONE = '04 28 87 01 61';
-const PHONE_TEL = '0428870161';
 const MAIL = 'contact@furlan-associes.com';
 
 function reply_texts(): array
@@ -162,7 +160,7 @@ function build_reply(string $lang, string $form, string $prenom, string $nom, st
     $text[] = '--';
     $text[] = FIRM . ' · ' . $t['tag'];
     $text[] = ADDRESS_1 . ', ' . ADDRESS_2;
-    $text[] = PHONE . ' · ' . MAIL . ' · ' . $home;
+    $text[] = MAIL . ' · ' . $home;
     $text[] = '';
     $text[] = $t['auto'];
 
@@ -214,8 +212,7 @@ function build_reply(string $lang, string $form, string $prenom, string $nom, st
         . '<tr><td class="px" style="padding:26px 36px 34px;background:#f4f7f8;border-top:1px solid #e3ebee;font-family:' . $sans . ';font-size:12px;line-height:1.9;color:#7d8b90">'
         . '<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' . $deep . ';font-weight:bold;margin-bottom:6px">' . reply_h(FIRM) . '</div>'
         . '<a href="' . $maps . '" style="color:#7d8b90;text-decoration:none">' . reply_h(ADDRESS_1) . '<br>' . reply_h(ADDRESS_2) . '</a><br>'
-        . '<a href="tel:' . PHONE_TEL . '" style="color:#7d8b90;text-decoration:none">' . reply_h(PHONE) . '</a>'
-        . ' &nbsp;·&nbsp; <a href="mailto:' . MAIL . '" style="color:' . $teal . ';text-decoration:none">' . MAIL . '</a><br>'
+        . '<a href="mailto:' . MAIL . '" style="color:' . $teal . ';text-decoration:none">' . MAIL . '</a><br>'
         . '<a href="' . $home . '" style="color:' . $teal . ';text-decoration:none">' . preg_replace('#^https://#', '', SITE_URL) . '</a>'
         . '<div style="margin-top:16px;font-size:11px;line-height:1.6;color:#a2aeb2">' . reply_h($t['auto']) . '</div>'
         . '</td></tr>'

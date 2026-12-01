@@ -25,7 +25,7 @@ h032 | Fiscalità del divorzio
 h033 | Trasmissione del patrimonio e successione
 h034 | Diritto internazionale
 h035 | Prenota ora
-h036 | Studio Furlan &amp; Associés – Tutti i diritti riservati – <a href="/politique-de-confidentialite" style="color:#428c9e">Informativa sulla privacy</a> – <a href="/cgu" style="color:#428c9e">Condizioni d’uso</a> – <a href="mailto:contact@furlan-associes.com" style="color:#428c9e">contact@furlan-associes.com</a> – <a href="tel:0428870161" style="color:#428c9e">04 28 87 01 61</a>
+h328 | Studio Furlan &amp; Associés – Tutti i diritti riservati – <a href="/politique-de-confidentialite" style="color:#428c9e">Informativa sulla privacy</a> – <a href="/cgu" style="color:#428c9e">Condizioni d’uso</a> – <a href="mailto:contact@furlan-associes.com" style="color:#428c9e">contact@furlan-associes.com</a>
 h080 | Studio legale<br/>specializzato in diritto di famiglia a Milano
 h081 | Scopri di più
 h082 | F&amp;A ti accompagna nelle tue pratiche
