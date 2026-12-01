@@ -1,6 +1,6 @@
 <?php
 /* Contact forms (rendez-vous + question) -> e-mail to the firm.
-   POST fields: prenom, nom, email, message, sujet, date, heure, form, lang, page, website (honeypot).
+   POST fields: prenom, nom, email, message, sujet, date, heure, form, lang, page.
    Answers JSON: {"ok":true} or {"ok":false,"error":"..."}. */
 declare(strict_types=1);
 
@@ -26,18 +26,6 @@ function clean(string $s, int $max, bool $multiline = false): string
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     out(405, ['ok' => false, 'error' => 'method']);
-}
-
-// the form must come from this very site
-$host = preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? ''));
-$from = (string)($_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? ''));
-if ($from !== '' && parse_url($from, PHP_URL_HOST) !== $host) {
-    out(403, ['ok' => false, 'error' => 'origin']);
-}
-
-// honeypot: a human never fills this hidden field; answer "ok" so a robot learns nothing
-if (trim((string)($_POST['website'] ?? '')) !== '') {
-    out(200, ['ok' => true]);
 }
 
 $prenom  = clean((string)($_POST['prenom'] ?? ''), 80);

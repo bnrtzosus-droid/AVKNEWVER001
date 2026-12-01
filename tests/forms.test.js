@@ -38,11 +38,6 @@ const post = (fields, headers) => fetch(BASE + '/send.php', { method: 'POST', he
     ok(r.status === 422, 'no message and no appointment slot refused');
     r = await post(Object.assign({}, good, { message: '', form: 'rdv', date: '2026-12-15', heure: '10:00' }));
     ok(r.status === 200 && /15\/12\/2026 à 10:00/.test(mail()), 'appointment slot alone is enough, date shown as 15/12/2026 à 10:00');
-    const before = mail().length;
-    r = await post(Object.assign({}, good, { website: 'http://spam.example' }));
-    ok(r.status === 200 && mail().length === before, 'honeypot filled: answered ok but nothing sent');
-    r = await post(good, { Origin: 'https://evil.example' });
-    ok(r.status === 403, 'form posted from another site refused');
     const inj = await post(Object.assign({}, good, { nom: 'Rossi\r\nBcc: x@evil.example', email: 'a@b.com' }));
     ok(!/\nBcc:/.test(mail()), 'header injection neutralised');
     const g = await fetch(BASE + '/send.php');
