@@ -325,10 +325,14 @@
   "t325": "Droit international privé de la famille (enlèvement international d’enfant, exequatur).",
   "t326": "Elle accompagne également les familles confrontées à des situations transfrontalières, notamment entre l’Italie et la Suisse.",
   "u.close": "Fermer",
+  "u.error": "Le message n’a pas pu être envoyé. Merci de réessayer ou d’écrire à contact@furlan-associes.com.",
+  "u.invalid": "Merci de renseigner votre prénom, votre nom, une adresse e-mail valide et votre message.",
   "u.lang": "Langue",
   "u.nextmonth": "Mois suivant",
   "u.pickday": "Choisissez d’abord un jour disponible (du lundi au vendredi).",
   "u.prevmonth": "Mois précédent",
+  "u.sending": "Envoi en cours…",
+  "u.sent": "Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.",
   "u.times": "Horaires"
  }
 }

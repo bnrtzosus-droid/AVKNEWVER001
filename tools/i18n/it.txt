@@ -313,3 +313,7 @@ t323 | Diritto successorio e liberalità,
 t324 | Liquidazione e divisione dei regimi patrimoniali,
 t325 | Diritto internazionale privato della famiglia (sottrazione internazionale di minori, exequatur).
 t326 | Accompagna inoltre le famiglie alle prese con situazioni transfrontaliere, in particolare tra Italia e Svizzera.
+u.sending | Invio in corso…
+u.sent | Grazie! Il tuo messaggio è stato inviato. Ti risponderemo al più presto.
+u.error | Non è stato possibile inviare il messaggio. Riprova o scrivi a contact@furlan-associes.com.
+u.invalid | Inserisci nome, cognome, un indirizzo e-mail valido e il tuo messaggio.

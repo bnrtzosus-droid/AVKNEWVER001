@@ -325,10 +325,14 @@
   "t325": "Internationell privaträtt inom familjerätten (internationellt bortförande av barn, exekvatur).",
   "t326": "Hon hjälper också familjer i gränsöverskridande situationer, särskilt mellan Italien och Schweiz.",
   "u.close": "Stäng",
+  "u.error": "Meddelandet kunde inte skickas. Försök igen eller skriv till contact@furlan-associes.com.",
+  "u.invalid": "Fyll i förnamn, efternamn, en giltig e-postadress och ditt meddelande.",
   "u.lang": "Språk",
   "u.nextmonth": "Nästa månad",
   "u.pickday": "Välj först en ledig dag (måndag till fredag).",
   "u.prevmonth": "Föregående månad",
+  "u.sending": "Skickar…",
+  "u.sent": "Tack! Ditt meddelande har skickats. Vi återkommer snart.",
   "u.times": "Tider"
  }
 }

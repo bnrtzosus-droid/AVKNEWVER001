@@ -38,6 +38,10 @@ UI = {
     'u.times': 'Horaires',
     'u.pickday': 'Choisissez d’abord un jour disponible (du lundi au vendredi).',
     'u.lang': 'Langue',
+    'u.sending': 'Envoi en cours…',
+    'u.sent': 'Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.',
+    'u.error': 'Le message n’a pas pu être envoyé. Merci de réessayer ou d’écrire à contact@furlan-associes.com.',
+    'u.invalid': 'Merci de renseigner votre prénom, votre nom, une adresse e-mail valide et votre message.',
 }
 
 

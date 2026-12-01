@@ -54,13 +54,15 @@
 <div style="max-width:760px;margin:0 auto;padding:0 40px">
 <h2 style="margin:0 0 8px;padding:0;font-size:30px;line-height:1.2;font-weight:600;color:#fff">Une question ? On vous écoute.</h2>
 <p style="margin:0 0 32px;color:#fff">Notre équipe se charge de répondre à toutes vos questions dans les plus brefs délais</p>
-<form onsubmit="return false" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
-<label style="color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Prénom<input type="text" style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333"></label>
-<label style="color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Nom<input type="text" style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333"></label>
-<label style="grid-column:1/-1;color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Adresse e-mail<input type="email" style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333"></label>
-<label style="grid-column:1/-1;color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Quel est le sujet de votre demande ?<select style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333;background:#fff"><option>Droit de la famille</option><option>Succession</option><option>Transmission de patrimoine</option><option>Droit international</option></select></label>
-<label style="grid-column:1/-1;color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Message<textarea rows="5" style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333;resize:vertical"></textarea></label>
+<form class="dark" data-contact="question" action="/send.php" method="post" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+<label style="color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Prénom<input type="text" name="prenom" autocomplete="given-name" required style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333"></label>
+<label style="color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Nom<input type="text" name="nom" autocomplete="family-name" required style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333"></label>
+<label style="grid-column:1/-1;color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Adresse e-mail<input type="email" name="email" autocomplete="email" required style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333"></label>
+<label style="grid-column:1/-1;color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Quel est le sujet de votre demande ?<select name="sujet" style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333;background:#fff"><option>Droit de la famille</option><option>Succession</option><option>Transmission de patrimoine</option><option>Droit international</option></select></label>
+<label style="grid-column:1/-1;color:#fff;font-weight:500;font-size:15px;display:flex;flex-direction:column;gap:6px">Message<textarea rows="5" name="message" required style="padding:12px 14px;border:0;border-radius:6px;font-size:16px;color:#333;resize:vertical"></textarea></label>
 <div style="grid-column:1/-1;text-align:center;margin-top:18px"><button type="submit" class="h4" style="background:#fff;color:#428c9e;border:1px solid #fff;border-radius:100px;padding:11px 32px;font-size:18px;font-weight:600;cursor:pointer">Envoyer ma demande</button></div>
+<div class="form-msg" role="status" aria-live="polite"></div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 </form>
 </div>
 </section>

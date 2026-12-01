@@ -325,10 +325,14 @@
   "t325": "Private international family law (international child abduction, exequatur).",
   "t326": "She also supports families facing cross-border situations, in particular between Italy and Switzerland.",
   "u.close": "Close",
+  "u.error": "The message could not be sent. Please try again or write to contact@furlan-associes.com.",
+  "u.invalid": "Please fill in your first name, last name, a valid email address and your message.",
   "u.lang": "Language",
   "u.nextmonth": "Next month",
   "u.pickday": "First choose an available day (Monday to Friday).",
   "u.prevmonth": "Previous month",
+  "u.sending": "Sending…",
+  "u.sent": "Thank you! Your message has been sent. We will get back to you shortly.",
   "u.times": "Times"
  }
 }

@@ -177,3 +177,12 @@ html{scrollbar-gutter:stable}
 *{-webkit-tap-highlight-color:transparent}
 [data-bio]:focus:not(:focus-visible){outline:none}
 [data-bio]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* contact forms: message shown under the button */
+.form-msg{grid-column:1/-1;text-align:center;font-size:15px;line-height:1.5}
+.form-msg:empty{display:none}
+.form-msg.ok{color:#2b7a4b;font-weight:600}
+.form-msg.err{color:#b3261e;font-weight:600}
+.dark .form-msg,.dark .form-msg.ok{color:#fff}
+.dark .form-msg.err{color:#ffd9d4}
+form input:invalid.touched,form textarea:invalid.touched{box-shadow:0 0 0 2px rgba(179,38,30,.55)}
+form button[disabled]{opacity:.6;cursor:default}

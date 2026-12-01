@@ -325,10 +325,14 @@
   "t325": "Diritto internazionale privato della famiglia (sottrazione internazionale di minori, exequatur).",
   "t326": "Accompagna inoltre le famiglie alle prese con situazioni transfrontaliere, in particolare tra Italia e Svizzera.",
   "u.close": "Chiudi",
+  "u.error": "Non è stato possibile inviare il messaggio. Riprova o scrivi a contact@furlan-associes.com.",
+  "u.invalid": "Inserisci nome, cognome, un indirizzo e-mail valido e il tuo messaggio.",
   "u.lang": "Lingua",
   "u.nextmonth": "Mese successivo",
   "u.pickday": "Scegli prima un giorno disponibile (dal lunedì al venerdì).",
   "u.prevmonth": "Mese precedente",
+  "u.sending": "Invio in corso…",
+  "u.sent": "Grazie! Il tuo messaggio è stato inviato. Ti risponderemo al più presto.",
   "u.times": "Orari"
  }
 }

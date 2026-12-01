@@ -313,3 +313,7 @@ t323 | Perintöoikeus ja lahjat,
 t324 | Avio-oikeusjärjestelmien purkaminen ja jako,
 t325 | Perheen kansainvälinen yksityisoikeus (lapsen kansainvälinen sieppaus, exequatur).
 t326 | Hän tukee myös rajat ylittävissä tilanteissa olevia perheitä, erityisesti Italian ja Sveitsin välillä.
+u.sending | Lähetetään…
+u.sent | Kiitos! Viestisi on lähetetty. Vastaamme pian.
+u.error | Viestiä ei voitu lähettää. Yritä uudelleen tai kirjoita osoitteeseen contact@furlan-associes.com.
+u.invalid | Täytä etunimesi, sukunimesi, voimassa oleva sähköpostiosoite ja viestisi.

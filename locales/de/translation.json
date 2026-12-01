@@ -325,10 +325,14 @@
   "t325": "Internationales Privatrecht der Familie (internationale Kindesentführung, Exequatur).",
   "t326": "Sie begleitet außerdem Familien in grenzüberschreitenden Situationen, insbesondere zwischen Italien und der Schweiz.",
   "u.close": "Schließen",
+  "u.error": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an contact@furlan-associes.com.",
+  "u.invalid": "Bitte geben Sie Ihren Vornamen, Nachnamen, eine gültige E-Mail-Adresse und Ihre Nachricht an.",
   "u.lang": "Sprache",
   "u.nextmonth": "Nächster Monat",
   "u.pickday": "Wählen Sie zuerst einen verfügbaren Tag (Montag bis Freitag).",
   "u.prevmonth": "Vorheriger Monat",
+  "u.sending": "Wird gesendet…",
+  "u.sent": "Vielen Dank! Ihre Nachricht wurde gesendet. Wir melden uns in Kürze bei Ihnen.",
   "u.times": "Uhrzeiten"
  }
 }

@@ -313,3 +313,7 @@ t323 | Arvsrätt och gåvor,
 t324 | Avveckling och delning av äktenskapliga förmögenhetsregimer,
 t325 | Internationell privaträtt inom familjerätten (internationellt bortförande av barn, exekvatur).
 t326 | Hon hjälper också familjer i gränsöverskridande situationer, särskilt mellan Italien och Schweiz.
+u.sending | Skickar…
+u.sent | Tack! Ditt meddelande har skickats. Vi återkommer snart.
+u.error | Meddelandet kunde inte skickas. Försök igen eller skriv till contact@furlan-associes.com.
+u.invalid | Fyll i förnamn, efternamn, en giltig e-postadress och ditt meddelande.

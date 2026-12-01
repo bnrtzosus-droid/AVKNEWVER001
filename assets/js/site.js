@@ -190,6 +190,48 @@
   onScroll();
 
 
+  /* ---------- contact forms: sent to /send.php (e-mail to the firm), answer shown under the button ---------- */
+  var FORM_FB = {
+    "u.invalid": "Merci de renseigner votre prénom, votre nom, une adresse e-mail valide et votre message.",
+    "u.sending": "Envoi en cours…",
+    "u.sent": "Merci ! Votre message a bien été envoyé. Nous vous répondons rapidement.",
+    "u.error": "Le message n’a pas pu être envoyé. Merci de réessayer ou d’écrire à contact@furlan-associes.com."
+  };
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest ? e.target.closest("form[data-contact]") : null;
+    if (!f) return;
+    e.preventDefault();
+    if (f._busy) return;
+    var box = f.querySelector(".form-msg"), btn = f.querySelector("button[type=submit]");
+    var say = function (key, cls) { if (box) { box.textContent = tr(key, FORM_FB[key]); box.className = "form-msg " + (cls || ""); } };
+    $$("input,textarea", f).forEach(function (i) { i.classList.add("touched"); });
+    if (!f.checkValidity()) {
+      say("u.invalid", "err");
+      var bad = f.querySelector(":invalid");
+      if (bad && bad.focus) bad.focus();
+      return;
+    }
+    var fd = new FormData(f);
+    fd.append("form", f.getAttribute("data-contact"));
+    fd.append("lang", curLang());
+    fd.append("page", location.pathname);
+    f._busy = true;
+    if (btn) btn.disabled = true;
+    say("u.sending", "");
+    fetch(f.getAttribute("action") || "/send.php", { method: "POST", body: fd, credentials: "same-origin" })
+      .then(function (r) { return r.json().then(function (d) { return d; }, function () { return { ok: false }; }); })
+      .then(function (d) {
+        if (d && d.ok) {
+          say("u.sent", "ok");
+          f.reset();
+          $$("input,textarea", f).forEach(function (i) { i.classList.remove("touched"); });
+          document.dispatchEvent(new CustomEvent("pa:formreset"));
+        } else say("u.error", "err");
+      })
+      .catch(function () { say("u.error", "err"); })
+      .then(function () { f._busy = false; if (btn) btn.disabled = false; });
+  });
+
   /* ---------- appointment calendar (rendez-vous page) ---------- */
   var cal = $("#rdv-cal");
   if (cal) (function () {
@@ -208,12 +250,12 @@
       for (var d = 1; d <= n; d++) {
         var dt = new Date(view.getFullYear(), view.getMonth(), d), wk = dt.getDay() % 6 === 0;
         var on = sel && +dt === +sel;
-        h += '<button type="button" data-d="' + d + '"' + (dt < today || wk ? " disabled" : "") + (on ? ' class="sel" aria-pressed="true"' : "") + ">" + d + "</button>";
+        h += '<button type="button" data-d="' + d + '"' + (dt < today || wk || (+dt === +today && new Date().getHours() >= 17) ? " disabled" : "") + (on ? ' class="sel" aria-pressed="true"' : "") + ">" + d + "</button>";
       }
       h += '</div></div><div class="cal-t">';
       if (sel) {
         h += "<b>" + esc(fmt(sel, { weekday: "long", day: "numeric", month: "long" })) + '</b><div class="cal-s">';
-        HOURS.forEach(function (t) { h += '<button type="button" data-h="' + t + '"' + (t === hour ? ' class="sel"' : "") + ">" + (curLang() === "fr" ? t.replace(":", "h") : t) + "</button>"; });
+        HOURS.forEach(function (t) { if (+sel === +today && parseInt(t, 10) <= new Date().getHours()) return; h += '<button type="button" data-h="' + t + '"' + (t === hour ? ' class="sel"' : "") + ">" + (curLang() === "fr" ? t.replace(":", "h") : t) + "</button>"; });
         h += "</div>";
       } else h += "<b>" + esc(tr("u.times", "Horaires")) + "</b><p>" + esc(tr("u.pickday", "Choisissez d’abord un jour disponible (du lundi au vendredi).")) + "</p>";
       cal.innerHTML = h + "</div>";
@@ -229,6 +271,7 @@
       draw();
     });
     draw();
+    document.addEventListener("pa:formreset", function () { sel = null; hour = ""; draw(); });
   })();
 
 

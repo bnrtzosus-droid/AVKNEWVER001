@@ -325,10 +325,14 @@
   "t325": "Perheen kansainvälinen yksityisoikeus (lapsen kansainvälinen sieppaus, exequatur).",
   "t326": "Hän tukee myös rajat ylittävissä tilanteissa olevia perheitä, erityisesti Italian ja Sveitsin välillä.",
   "u.close": "Sulje",
+  "u.error": "Viestiä ei voitu lähettää. Yritä uudelleen tai kirjoita osoitteeseen contact@furlan-associes.com.",
+  "u.invalid": "Täytä etunimesi, sukunimesi, voimassa oleva sähköpostiosoite ja viestisi.",
   "u.lang": "Kieli",
   "u.nextmonth": "Seuraava kuukausi",
   "u.pickday": "Valitse ensin vapaa päivä (maanantaista perjantaihin).",
   "u.prevmonth": "Edellinen kuukausi",
+  "u.sending": "Lähetetään…",
+  "u.sent": "Kiitos! Viestisi on lähetetty. Vastaamme pian.",
   "u.times": "Ajat"
  }
 }
